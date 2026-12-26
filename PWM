@@ -1,0 +1,22 @@
+
+
+
+#include "stm32f10x.h"
+
+volatile int count = 0;
+void SysTick_Handler(void)
+{
+    count++;
+    if(count >= 500)
+    {
+        GPIOA->ODR ^= (1 << 5);
+        count = 0;
+    }
+}
+int main(void)
+{
+    RCC->APB2ENR |= (1 << 2);
+    GPIOA->CRL = (GPIOA->CRL & ~(0xF << 20)) | (0x2 << 20);
+    SysTick_Config(72000);
+    while(1);
+}
