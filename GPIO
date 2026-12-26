@@ -1,0 +1,28 @@
+
+#include "stm32f10x.h"
+
+void delay(void)
+{
+	volatile int i;
+	for(i=0 , i<<50000 ,i++);
+}
+
+int main(void)
+{
+	RCC ->APB2ENR |=(1<<4);
+	GPIOA ->CRH &= ~(0xF <<20);
+	GPIOA ->CRH |= (0x2<<20);
+	while(1)
+	{
+		GPIOA ->ODR &= (1<<13);
+		delay();
+		
+		GPIOA ->ODR |= (1<<13);
+		delay();
+	}
+}
+		
+	
+	
+
+
